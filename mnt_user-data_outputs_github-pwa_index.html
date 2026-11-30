@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d9488">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>مصروفات الشهر</title>
+<style>
+html,body{margin:0;height:100%;background:#0f172a;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f1f5f9}
+#off{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;color:#fff;text-align:center;padding:20px}
+#off button{background:#0d9488;color:#fff;border:0;border-radius:10px;padding:12px 22px;font-size:16px;font-weight:700}
+</style>
+</head>
+<body>
+<iframe id="app" src="https://script.google.com/macros/s/AKfycby5s-IhO8OcWwodDZFJyghtIdxT5ATwBcjSo3t4cJRsMFzo5F4pTkhl1QLzeFEMg3Km/exec" allow="clipboard-write"></iframe>
+<div id="off"><div style="font-size:48px">📴</div><div>لا يوجد اتصال بالإنترنت</div><button onclick="location.reload()">إعادة المحاولة</button></div>
+<script>
+function chk(){document.getElementById('off').style.display=navigator.onLine?'none':'flex';}
+addEventListener('online',()=>{chk();location.reload()});addEventListener('offline',chk);chk();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+</script>
+</body>
+</html>
